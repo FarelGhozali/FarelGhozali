@@ -1,0 +1,400 @@
+<svg width="840" height="240" viewBox="0 0 840 240" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <pattern id="wafer-grid" width="20" height="20" patternUnits="userSpaceOnUse">
+      <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#161B22" stroke-width="0.75"/>
+    </pattern>
+    <clipPath id="die-clip">
+      <rect x="1" y="36" width="838" height="176"/>
+    </clipPath>
+  </defs>
+
+  <style>
+    .mono {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    @keyframes trace-flow {
+      0% { stroke-dashoffset: 16; opacity: 0; }
+      10% { opacity: 0.95; }
+      85% { opacity: 0.95; }
+      100% { stroke-dashoffset: -108; opacity: 0; }
+    }
+
+    @keyframes synapse-pulse {
+      0%, 100% { opacity: 0.35; }
+      50% { opacity: 1; }
+    }
+
+    @keyframes soma-fire {
+      0%, 72%, 100% { opacity: 0.35; }
+      80% { opacity: 1; }
+      90% { opacity: 0.55; }
+    }
+
+    @keyframes led-breathe {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.4; }
+    }
+
+    .pulse-blue {
+      stroke: #58A6FF;
+      stroke-width: 1.4;
+      stroke-linecap: round;
+      stroke-dasharray: 14 120;
+      fill: none;
+      animation: trace-flow 5.6s linear infinite;
+    }
+
+    .pulse-green {
+      stroke: #3FB950;
+      stroke-width: 1.4;
+      stroke-linecap: round;
+      stroke-dasharray: 12 120;
+      fill: none;
+      animation: trace-flow 6.8s linear infinite;
+    }
+
+    .pulse-slow {
+      stroke: #3FB950;
+      stroke-width: 1.25;
+      stroke-linecap: round;
+      stroke-dasharray: 10 120;
+      fill: none;
+      animation: trace-flow 9.2s linear infinite;
+    }
+
+    .d1 { animation-delay: -0.8s; }
+    .d2 { animation-delay: -2.4s; }
+    .d3 { animation-delay: -3.9s; }
+    .d4 { animation-delay: -5.1s; }
+    .d5 { animation-delay: -1.5s; }
+    .d6 { animation-delay: -4.2s; }
+
+    .syn-a { animation: synapse-pulse 3.8s ease-in-out infinite; }
+    .syn-b { animation: synapse-pulse 4.6s ease-in-out infinite -1.5s; }
+    .syn-c { animation: synapse-pulse 5.4s ease-in-out infinite -2.9s; }
+
+    .soma-a { animation: soma-fire 4.4s ease-in-out infinite -0.4s; }
+    .soma-b { animation: soma-fire 5.2s ease-in-out infinite -2.1s; }
+    .soma-c { animation: soma-fire 6.0s ease-in-out infinite -3.7s; }
+
+    .led { animation: led-breathe 2.8s ease-in-out infinite; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .pulse-blue, .pulse-green, .pulse-slow,
+      .syn-a, .syn-b, .syn-c,
+      .soma-a, .soma-b, .soma-c,
+      .led {
+        animation: none;
+      }
+    }
+  </style>
+
+  <!-- Outer Frame (aligned 1:1 with header.svg) -->
+  <rect width="840" height="240" rx="12" fill="#0D1117"/>
+  <rect x="0.5" y="0.5" width="839" height="239" rx="11.5" stroke="#30363D"/>
+
+  <!-- Substrate Wafer Grid -->
+  <g clip-path="url(#die-clip)">
+    <rect x="1" y="36" width="838" height="176" fill="url(#wafer-grid)"/>
+  </g>
+
+  <!-- Top Telemetry Bar -->
+  <g>
+    <rect x="20" y="13" width="10" height="10" rx="1.5" stroke="#58A6FF" stroke-width="1"/>
+    <rect x="23" y="16" width="4" height="4" fill="#58A6FF" fill-opacity="0.6"/>
+    <line x1="23" y1="10.5" x2="23" y2="13" stroke="#8B949E" stroke-width="1"/>
+    <line x1="27" y1="10.5" x2="27" y2="13" stroke="#8B949E" stroke-width="1"/>
+    <line x1="23" y1="23" x2="23" y2="25.5" stroke="#8B949E" stroke-width="1"/>
+    <line x1="27" y1="23" x2="27" y2="25.5" stroke="#8B949E" stroke-width="1"/>
+
+    <text x="38" y="22" fill="#8B949E" class="mono" font-size="11">DIE_MAP // NON-VON NEUMANN · NEUROMORPHIC SUBSTRATE</text>
+    <text x="802" y="22" fill="#8B949E" class="mono" font-size="10.5" text-anchor="end">ISA: <tspan fill="#C9D1D9">RV64GC</tspan>  ·  FABRIC: <tspan fill="#C9D1D9">ASYNC SNN</tspan></text>
+    <circle cx="816" cy="18" r="3" fill="#3FB950" class="led"/>
+    <line x1="1" y1="36" x2="839" y2="36" stroke="#21262D"/>
+  </g>
+
+  <!-- Die Perimeter Bond Pads -->
+  <g fill="#21262D">
+    <rect x="10" y="68" width="4" height="10" rx="0.5"/>
+    <rect x="10" y="88" width="4" height="10" rx="0.5" fill="#30363D"/>
+    <rect x="10" y="108" width="4" height="10" rx="0.5"/>
+    <rect x="10" y="128" width="4" height="10" rx="0.5" fill="#30363D"/>
+    <rect x="10" y="148" width="4" height="10" rx="0.5"/>
+    <rect x="10" y="168" width="4" height="10" rx="0.5"/>
+
+    <rect x="826" y="68" width="4" height="10" rx="0.5"/>
+    <rect x="826" y="88" width="4" height="10" rx="0.5"/>
+    <rect x="826" y="108" width="4" height="10" rx="0.5" fill="#30363D"/>
+    <rect x="826" y="128" width="4" height="10" rx="0.5"/>
+    <rect x="826" y="148" width="4" height="10" rx="0.5" fill="#30363D"/>
+    <rect x="826" y="168" width="4" height="10" rx="0.5"/>
+
+    <rect x="70" y="42" width="12" height="3" rx="0.5"/>
+    <rect x="104" y="42" width="12" height="3" rx="0.5"/>
+    <rect x="138" y="42" width="12" height="3" rx="0.5" fill="#30363D"/>
+    <rect x="172" y="42" width="12" height="3" rx="0.5"/>
+
+    <rect x="316" y="42" width="12" height="3" rx="0.5"/>
+    <rect x="350" y="42" width="12" height="3" rx="0.5" fill="#30363D"/>
+    <rect x="384" y="42" width="12" height="3" rx="0.5"/>
+    <rect x="418" y="42" width="12" height="3" rx="0.5"/>
+    <rect x="452" y="42" width="12" height="3" rx="0.5" fill="#30363D"/>
+    <rect x="486" y="42" width="12" height="3" rx="0.5"/>
+    <rect x="520" y="42" width="12" height="3" rx="0.5"/>
+
+    <rect x="656" y="42" width="12" height="3" rx="0.5"/>
+    <rect x="690" y="42" width="12" height="3" rx="0.5" fill="#30363D"/>
+    <rect x="724" y="42" width="12" height="3" rx="0.5"/>
+    <rect x="758" y="42" width="12" height="3" rx="0.5"/>
+  </g>
+
+  <!-- Corner Fiducials -->
+  <g stroke="#30363D" stroke-width="1">
+    <path d="M 16 49 L 16 43 L 22 43"/>
+    <path d="M 824 49 L 824 43 L 818 43"/>
+    <path d="M 16 199 L 16 205 L 22 205"/>
+    <path d="M 824 199 L 824 205 L 818 205"/>
+  </g>
+
+  <!-- ========================================================= -->
+  <!-- INTER-TILE BUS TRACES (Base Silicon Routing Layer)        -->
+  <!-- ========================================================= -->
+  <g stroke="#21262D" stroke-width="1.2" fill="none">
+    <!-- Left Tile -> Center Crossbar -->
+    <path d="M 220 94 L 276 94"/>
+    <path d="M 220 114 L 276 114"/>
+    <path d="M 220 134 L 276 134"/>
+    <path d="M 220 154 L 276 154"/>
+    <path d="M 220 174 L 276 174"/>
+
+    <!-- Center Crossbar -> Right LIF Tile (45-deg chamfered) -->
+    <path d="M 564 94 L 586 94 L 592 100 L 620 100"/>
+    <path d="M 564 114 L 582 114 L 590 122 L 620 122"/>
+    <path d="M 564 154 L 582 154 L 590 144 L 620 144"/>
+    <path d="M 564 174 L 586 174 L 592 166 L 620 166"/>
+
+    <!-- STDP Plasticity Feedback Loop -->
+    <path d="M 768 192 L 768 202 L 434 202 L 434 192"/>
+    <!-- Host Control Line -->
+    <path d="M 173 192 L 173 202 L 356 202 L 356 192"/>
+  </g>
+
+  <!-- ========================================================= -->
+  <!-- TILE 01: RV64GC HOST / CONTROL TILE                       -->
+  <!-- ========================================================= -->
+  <g>
+    <rect x="34" y="56" width="186" height="136" rx="4" fill="#10151C" stroke="#30363D"/>
+    <path d="M 35 60 C 35 57.8 36.8 56 39 56 L 215 56 C 217.2 56 219 57.8 219 60 L 219 74 L 35 74 Z" fill="#161B22"/>
+    <line x1="34" y1="74" x2="220" y2="74" stroke="#21262D"/>
+    <text x="42" y="68" fill="#8B949E" class="mono" font-size="9.5" font-weight="600">01 · RV64GC HOST</text>
+
+    <rect x="42" y="82" width="104" height="46" rx="2" fill="#0D1117" stroke="#21262D"/>
+    <text x="48" y="94" fill="#C9D1D9" class="mono" font-size="8.5">SCALAR CORE</text>
+    <rect x="48" y="101" width="28" height="20" rx="1.5" fill="#131922" stroke="#30363D"/>
+    <text x="62" y="114" fill="#8B949E" class="mono" font-size="7.5" text-anchor="middle">ALU</text>
+    <rect x="80" y="101" width="28" height="20" rx="1.5" fill="#131922" stroke="#30363D"/>
+    <text x="94" y="114" fill="#8B949E" class="mono" font-size="7.5" text-anchor="middle">DEC</text>
+    <rect x="112" y="101" width="28" height="20" rx="1.5" fill="#131922" stroke="#30363D"/>
+    <text x="126" y="114" fill="#8B949E" class="mono" font-size="7.5" text-anchor="middle">CSR</text>
+
+    <rect x="152" y="82" width="60" height="46" rx="2" fill="#0D1117" stroke="#21262D"/>
+    <text x="158" y="94" fill="#8B949E" class="mono" font-size="8">REGFILE</text>
+    <rect x="158" y="101" width="48" height="3" rx="1" fill="#21262D"/>
+    <rect x="158" y="107" width="38" height="3" rx="1" fill="#58A6FF" fill-opacity="0.45"/>
+    <rect x="158" y="113" width="48" height="3" rx="1" fill="#21262D"/>
+    <rect x="158" y="119" width="30" height="3" rx="1" fill="#3FB950" fill-opacity="0.45"/>
+
+    <rect x="42" y="134" width="84" height="50" rx="2" fill="#0D1117" stroke="#21262D"/>
+    <text x="48" y="146" fill="#8B949E" class="mono" font-size="8">L1 I/D SRAM</text>
+    <g fill="#161B22" stroke="#21262D" stroke-width="0.75">
+      <rect x="48" y="152" width="16" height="11" rx="1"/>
+      <rect x="67" y="152" width="16" height="11" rx="1"/>
+      <rect x="86" y="152" width="16" height="11" rx="1"/>
+      <rect x="105" y="152" width="15" height="11" rx="1"/>
+      <rect x="48" y="166" width="16" height="11" rx="1"/>
+      <rect x="67" y="166" width="16" height="11" rx="1"/>
+      <rect x="86" y="166" width="16" height="11" rx="1"/>
+      <rect x="105" y="166" width="15" height="11" rx="1"/>
+    </g>
+
+    <rect x="132" y="134" width="80" height="50" rx="2" fill="#0D1117" stroke="#30363D"/>
+    <text x="138" y="146" fill="#58A6FF" class="mono" font-size="8" font-weight="600">AER ROUTER</text>
+    <text x="138" y="159" fill="#6E7681" class="mono" font-size="7.5">EVENT PACKET</text>
+    <text x="138" y="170" fill="#6E7681" class="mono" font-size="7.5">DMA // NO-CLK</text>
+    <circle cx="206" cy="144" r="1.8" fill="#58A6FF" class="syn-a"/>
+    <circle cx="206" cy="154" r="1.8" fill="#30363D"/>
+    <circle cx="206" cy="164" r="1.8" fill="#3FB950" class="syn-b"/>
+  </g>
+
+  <!-- ========================================================= -->
+  <!-- TILE 02: SYNAPTIC CROSSBAR SHELL & BASE GRID              -->
+  <!-- ========================================================= -->
+  <g>
+    <rect x="276" y="56" width="288" height="136" rx="4" fill="#10151C" stroke="#30363D"/>
+    <path d="M 277 60 C 277 57.8 278.8 56 281 56 L 559 56 C 561.2 56 563 57.8 563 60 L 563 74 L 277 74 Z" fill="#161B22"/>
+    <line x1="276" y1="74" x2="564" y2="74" stroke="#21262D"/>
+    <text x="284" y="68" fill="#8B949E" class="mono" font-size="9.5" font-weight="600">02 · SYNAPTIC CROSSBAR</text>
+    <text x="556" y="68" fill="#58A6FF" class="mono" font-size="8.5" text-anchor="end">10×5 IN-MEM</text>
+
+    <g stroke="#21262D" stroke-width="1">
+      <line x1="284" y1="94" x2="556" y2="94"/>
+      <line x1="284" y1="114" x2="556" y2="114"/>
+      <line x1="284" y1="134" x2="556" y2="134"/>
+      <line x1="284" y1="154" x2="556" y2="154"/>
+      <line x1="284" y1="174" x2="556" y2="174"/>
+    </g>
+
+    <g stroke="#21262D" stroke-width="1">
+      <line x1="304" y1="82" x2="304" y2="184"/>
+      <line x1="330" y1="82" x2="330" y2="184"/>
+      <line x1="356" y1="82" x2="356" y2="184"/>
+      <line x1="382" y1="82" x2="382" y2="184"/>
+      <line x1="408" y1="82" x2="408" y2="184"/>
+      <line x1="434" y1="82" x2="434" y2="184"/>
+      <line x1="460" y1="82" x2="460" y2="184"/>
+      <line x1="486" y1="82" x2="486" y2="184"/>
+      <line x1="512" y1="82" x2="512" y2="184"/>
+      <line x1="538" y1="82" x2="538" y2="184"/>
+    </g>
+  </g>
+
+  <!-- ========================================================= -->
+  <!-- TILE 03: LIF NEURON SHELL & BASE MESH                     -->
+  <!-- ========================================================= -->
+  <g>
+    <rect x="620" y="56" width="186" height="136" rx="4" fill="#10151C" stroke="#30363D"/>
+    <path d="M 621 60 C 621 57.8 622.8 56 625 56 L 801 56 C 803.2 56 805 57.8 805 60 L 805 74 L 621 74 Z" fill="#161B22"/>
+    <line x1="620" y1="74" x2="806" y2="74" stroke="#21262D"/>
+    <text x="628" y="68" fill="#8B949E" class="mono" font-size="9.5" font-weight="600">03 · LIF NEURON TILE</text>
+
+    <g stroke="#21262D" stroke-width="1" fill="none">
+      <path d="M 620 100 L 668 100 L 674 106 L 708 106"/>
+      <path d="M 642 100 L 662 100 L 692 130 L 708 130"/>
+      <path d="M 620 122 L 666 122 L 682 106 L 708 106"/>
+      <path d="M 642 122 L 668 122 L 676 130 L 708 130"/>
+      <path d="M 620 144 L 668 144 L 682 130 L 708 130"/>
+      <path d="M 642 144 L 668 144 L 678 154 L 708 154"/>
+      <path d="M 620 166 L 668 166 L 680 154 L 708 154"/>
+      <path d="M 642 166 L 660 166 L 696 130 L 708 130"/>
+
+      <path d="M 708 106 L 736 106 L 748 118 L 774 118"/>
+      <path d="M 708 130 L 736 130 L 748 118 L 774 118"/>
+      <path d="M 708 130 L 736 130 L 748 142 L 774 142"/>
+      <path d="M 708 154 L 736 154 L 748 142 L 774 142"/>
+    </g>
+
+    <text x="796" y="183" fill="#6E7681" class="mono" font-size="7.5" text-anchor="end">SPIKE_OUT // Vm ≥ θ</text>
+  </g>
+
+  <!-- ========================================================= -->
+  <!-- ANIMATED LIGHT PULSES (Routed Under Nodes & Vias)         -->
+  <!-- ========================================================= -->
+  <g>
+    <path d="M 220 94 L 486 94 L 486 114 L 582 114 L 590 122 L 668 122 L 676 130 L 736 130 L 748 118 L 774 118"
+          pathLength="100" class="pulse-blue d1"/>
+    <path d="M 220 114 L 434 114 L 434 154 L 582 154 L 590 144 L 668 144 L 678 154 L 736 154 L 748 142 L 774 142"
+          pathLength="100" class="pulse-green d2"/>
+    <path d="M 220 134 L 356 134 L 356 94 L 586 94 L 592 100 L 668 100 L 674 106 L 736 106 L 748 118 L 774 118"
+          pathLength="100" class="pulse-blue d3"/>
+    <path d="M 220 174 L 512 174 L 512 154 L 582 154 L 590 144 L 668 144 L 682 130 L 708 130"
+          pathLength="100" class="pulse-green d4"/>
+    <path d="M 768 192 L 768 202 L 434 202 L 434 192"
+          pathLength="100" class="pulse-slow d5"/>
+    <path d="M 173 192 L 173 202 L 356 202 L 356 192"
+          pathLength="100" class="pulse-blue d6"/>
+  </g>
+
+  <!-- ========================================================= -->
+  <!-- FOREGROUND NODES, SYNAPSES, VIAS & INLINE LABELS          -->
+  <!-- ========================================================= -->
+  <!-- Tile Port Vias -->
+  <g fill="#0D1117" stroke="#30363D" stroke-width="1">
+    <circle cx="220" cy="94" r="2"/><circle cx="220" cy="114" r="2"/><circle cx="220" cy="134" r="2"/><circle cx="220" cy="154" r="2"/><circle cx="220" cy="174" r="2"/>
+    <circle cx="276" cy="94" r="2"/><circle cx="276" cy="114" r="2"/><circle cx="276" cy="134" r="2"/><circle cx="276" cy="154" r="2"/><circle cx="276" cy="174" r="2"/>
+    <circle cx="564" cy="94" r="2"/><circle cx="564" cy="114" r="2"/><circle cx="564" cy="154" r="2"/><circle cx="564" cy="174" r="2"/>
+    <circle cx="620" cy="100" r="2"/><circle cx="620" cy="122" r="2"/><circle cx="620" cy="144" r="2"/><circle cx="620" cy="166" r="2"/>
+  </g>
+
+  <!-- Inactive Memristor Junction Pads -->
+  <g fill="#262C36">
+    <circle cx="304" cy="94" r="1.5"/><circle cx="330" cy="94" r="1.5"/><circle cx="356" cy="94" r="1.5"/><circle cx="382" cy="94" r="1.5"/><circle cx="408" cy="94" r="1.5"/><circle cx="434" cy="94" r="1.5"/><circle cx="460" cy="94" r="1.5"/><circle cx="486" cy="94" r="1.5"/><circle cx="512" cy="94" r="1.5"/><circle cx="538" cy="94" r="1.5"/>
+    <circle cx="304" cy="114" r="1.5"/><circle cx="330" cy="114" r="1.5"/><circle cx="356" cy="114" r="1.5"/><circle cx="382" cy="114" r="1.5"/><circle cx="408" cy="114" r="1.5"/><circle cx="434" cy="114" r="1.5"/><circle cx="460" cy="114" r="1.5"/><circle cx="486" cy="114" r="1.5"/><circle cx="512" cy="114" r="1.5"/><circle cx="538" cy="114" r="1.5"/>
+    <circle cx="304" cy="134" r="1.5"/><circle cx="330" cy="134" r="1.5"/><circle cx="356" cy="134" r="1.5"/><circle cx="382" cy="134" r="1.5"/><circle cx="408" cy="134" r="1.5"/><circle cx="434" cy="134" r="1.5"/><circle cx="460" cy="134" r="1.5"/><circle cx="486" cy="134" r="1.5"/><circle cx="512" cy="134" r="1.5"/><circle cx="538" cy="134" r="1.5"/>
+    <circle cx="304" cy="154" r="1.5"/><circle cx="330" cy="154" r="1.5"/><circle cx="356" cy="154" r="1.5"/><circle cx="382" cy="154" r="1.5"/><circle cx="408" cy="154" r="1.5"/><circle cx="434" cy="154" r="1.5"/><circle cx="460" cy="154" r="1.5"/><circle cx="486" cy="154" r="1.5"/><circle cx="512" cy="154" r="1.5"/><circle cx="538" cy="154" r="1.5"/>
+    <circle cx="304" cy="174" r="1.5"/><circle cx="330" cy="174" r="1.5"/><circle cx="356" cy="174" r="1.5"/><circle cx="382" cy="174" r="1.5"/><circle cx="408" cy="174" r="1.5"/><circle cx="434" cy="174" r="1.5"/><circle cx="460" cy="174" r="1.5"/><circle cx="486" cy="174" r="1.5"/><circle cx="512" cy="174" r="1.5"/><circle cx="538" cy="174" r="1.5"/>
+  </g>
+
+  <!-- Active Weighted Synapses -->
+  <g class="syn-a">
+    <circle cx="304" cy="94" r="4.5" fill="#58A6FF" fill-opacity="0.16" stroke="#58A6FF" stroke-width="0.8"/>
+    <circle cx="304" cy="94" r="2" fill="#58A6FF"/>
+    <circle cx="408" cy="94" r="4.5" fill="#58A6FF" fill-opacity="0.16" stroke="#58A6FF" stroke-width="0.8"/>
+    <circle cx="408" cy="94" r="2" fill="#58A6FF"/>
+    <circle cx="486" cy="114" r="4.5" fill="#58A6FF" fill-opacity="0.16" stroke="#58A6FF" stroke-width="0.8"/>
+    <circle cx="486" cy="114" r="2" fill="#58A6FF"/>
+    <circle cx="538" cy="154" r="4.5" fill="#58A6FF" fill-opacity="0.16" stroke="#58A6FF" stroke-width="0.8"/>
+    <circle cx="538" cy="154" r="2" fill="#58A6FF"/>
+  </g>
+
+  <g class="syn-b">
+    <circle cx="356" cy="114" r="4.5" fill="#58A6FF" fill-opacity="0.16" stroke="#58A6FF" stroke-width="0.8"/>
+    <circle cx="356" cy="114" r="2" fill="#58A6FF"/>
+    <circle cx="434" cy="134" r="5" fill="#58A6FF" fill-opacity="0.2" stroke="#58A6FF" stroke-width="0.9"/>
+    <circle cx="434" cy="134" r="2.2" fill="#58A6FF"/>
+    <circle cx="382" cy="154" r="4.5" fill="#58A6FF" fill-opacity="0.16" stroke="#58A6FF" stroke-width="0.8"/>
+    <circle cx="382" cy="154" r="2" fill="#58A6FF"/>
+    <circle cx="460" cy="174" r="4.5" fill="#58A6FF" fill-opacity="0.16" stroke="#58A6FF" stroke-width="0.8"/>
+    <circle cx="460" cy="174" r="2" fill="#58A6FF"/>
+  </g>
+
+  <g class="syn-c">
+    <circle cx="330" cy="134" r="4.5" fill="#3FB950" fill-opacity="0.16" stroke="#3FB950" stroke-width="0.8"/>
+    <circle cx="330" cy="134" r="2" fill="#3FB950"/>
+    <circle cx="382" cy="114" r="4.5" fill="#3FB950" fill-opacity="0.16" stroke="#3FB950" stroke-width="0.8"/>
+    <circle cx="382" cy="114" r="2" fill="#3FB950"/>
+    <circle cx="486" cy="94" r="4.5" fill="#3FB950" fill-opacity="0.16" stroke="#3FB950" stroke-width="0.8"/>
+    <circle cx="486" cy="94" r="2" fill="#3FB950"/>
+    <circle cx="512" cy="134" r="4.5" fill="#3FB950" fill-opacity="0.16" stroke="#3FB950" stroke-width="0.8"/>
+    <circle cx="512" cy="134" r="2" fill="#3FB950"/>
+    <circle cx="434" cy="174" r="4.5" fill="#3FB950" fill-opacity="0.16" stroke="#3FB950" stroke-width="0.8"/>
+    <circle cx="434" cy="174" r="2" fill="#3FB950"/>
+  </g>
+
+  <!-- LIF Neuron Nodes (Drawn Above Traces) -->
+  <g>
+    <circle cx="642" cy="100" r="3.5" fill="#0D1117" stroke="#58A6FF" stroke-width="1.1"/>
+    <circle cx="642" cy="122" r="3.5" fill="#0D1117" stroke="#3FB950" stroke-width="1.1"/>
+    <circle cx="642" cy="144" r="3.5" fill="#0D1117" stroke="#58A6FF" stroke-width="1.1"/>
+    <circle cx="642" cy="166" r="3.5" fill="#0D1117" stroke="#30363D" stroke-width="1.1"/>
+
+    <circle cx="708" cy="106" r="5.5" fill="#0D1117" stroke="#58A6FF" stroke-width="1.2"/>
+    <circle cx="708" cy="106" r="2.2" fill="#58A6FF" class="soma-a"/>
+
+    <circle cx="708" cy="130" r="5.5" fill="#0D1117" stroke="#3FB950" stroke-width="1.2"/>
+    <circle cx="708" cy="130" r="2.2" fill="#3FB950" class="soma-b"/>
+
+    <circle cx="708" cy="154" r="5.5" fill="#0D1117" stroke="#58A6FF" stroke-width="1.2"/>
+    <circle cx="708" cy="154" r="2.2" fill="#58A6FF" class="soma-c"/>
+
+    <circle cx="774" cy="118" r="5" fill="#0D1117" stroke="#3FB950" stroke-width="1.3"/>
+    <circle cx="774" cy="118" r="2" fill="#3FB950" class="soma-b"/>
+
+    <circle cx="774" cy="142" r="5" fill="#0D1117" stroke="#58A6FF" stroke-width="1.3"/>
+    <circle cx="774" cy="142" r="2" fill="#58A6FF" class="soma-a"/>
+  </g>
+
+  <!-- Inline CAD Wire Label on STDP Feedback Trace -->
+  <g>
+    <rect x="565" y="196.5" width="72" height="11" rx="2" fill="#0D1117"/>
+    <text x="601" y="204.5" fill="#6E7681" class="mono" font-size="7" text-anchor="middle">STDP_FEEDBACK</text>
+  </g>
+
+  <!-- Bottom Engineering Footer Strip -->
+  <g>
+    <line x1="1" y1="212" x2="839" y2="212" stroke="#21262D"/>
+    <text x="20" y="229" fill="#6E7681" class="mono" font-size="9.5">SUBSTRATE: SILICON · EVENT-DRIVEN</text>
+    <text x="420" y="229" fill="#8B949E" class="mono" font-size="9.5" text-anchor="middle">RV64GC → CROSSBAR → LIF_SOMA</text>
+    <text x="820" y="229" fill="#6E7681" class="mono" font-size="9.5" text-anchor="end">NON-VON NEUMANN · ASYNC</text>
+  </g>
+</svg>

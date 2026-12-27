@@ -1,0 +1,35 @@
+<svg width="840" height="170" viewBox="0 0 840 170" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <style>
+    @keyframes blink {
+      0%, 49% { opacity: 1; }
+      50%, 100% { opacity: 0; }
+    }
+    .cursor {
+      animation: blink 1.1s infinite;
+    }
+  </style>
+  <rect width="840" height="170" rx="12" fill="#0D1117"/>
+  <rect x="0.5" y="0.5" width="839" height="169" rx="11.5" stroke="#30363D"/>
+  <circle cx="24" cy="22" r="5" fill="#FF5F56"/>
+  <circle cx="42" cy="22" r="5" fill="#FFBD2E"/>
+  <circle cx="60" cy="22" r="5" fill="#27C93F"/>
+  <text x="82" y="26" fill="#8B949E" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12">farel@almalinux:~ — profile.md</text>
+  <line x1="1" y1="40" x2="839" y2="40" stroke="#21262D"/>
+
+  <text x="32" y="78" fill="#F0F6FC" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="26" font-weight="700">Muhammad Farel Al Ghozali</text>
+  <text x="32" y="106" fill="#58A6FF" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="13.5" font-weight="600">Linux System Administration · IT Infrastructure &amp; Operations</text>
+  <text x="32" y="136" fill="#8B949E" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5">$ focus: AlmaLinux · Fedora · Proxmox · Podman · Tailscale</text>
+  <rect x="438" y="126" width="6.5" height="12.5" rx="1" fill="#58A6FF" class="cursor"/>
+
+  <line x1="568" y1="56" x2="568" y2="146" stroke="#21262D"/>
+
+  <text x="592" y="76" fill="#8B949E" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5">OS</text>
+  <text x="644" y="76" fill="#C9D1D9" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5">AlmaLinux · Fedora</text>
+
+  <text x="592" y="106" fill="#8B949E" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5">MESH</text>
+  <text x="644" y="106" fill="#C9D1D9" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5">Tailscale · CF Tunnel</text>
+
+  <text x="592" y="136" fill="#8B949E" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5">STATE</text>
+  <circle cx="648" cy="132" r="3.5" fill="#3FB950"/>
+  <text x="658" y="136" fill="#3FB950" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5">Operational</text>
+</svg>
