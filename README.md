@@ -39,20 +39,20 @@ Informatics student focused on **Linux infrastructure and self-hosted systems**.
 ### Recent Writing
 
 <!-- BLOG-POST-LIST:START -->
-**[Zero-Cost Hybrid Email Architecture: Cloudflare, Resend & Gmail](https://blog.farelghozali.dev/en/blog/hybrid-email-architecture-cloudflare-resend-gmail/)** &nbsp;`2026-12-20`<br>
-<sub>Build a zero-cost custom domain email setup with Cloudflare Email Routing, Resend SMTP, and Gmail—achieving full DMARC alignment without via gmail.com tags.</sub>
+**[3-Mode Bubblewrap Sandbox for Serena MCP, Gemini Web Integration & Day-2 Runbook](https://blog.farelghozali.dev/en/blog/serena-mcp-bwrap-sandbox-gemini-integration-day2-runbook/)** &nbsp;`2026-12-31`<br>
+<sub>Part 4 of Serena MCP: 3-mode Bubblewrap wrapper, mode switching, multi-account Gemini Web OAuth, Day-2 daily runbook, and 14 real-world troubleshooting fixes.</sub>
+
+**[MCP Edge Gateway: Solo.io agentgateway, Cloudflare WAF & Rootless Podman Loopback](https://blog.farelghozali.dev/en/blog/serena-mcp-edge-gateway-agentgateway-cloudflare-podman-loopback/)** &nbsp;`2026-12-31`<br>
+<sub>Part 3 of Serena MCP: Solo.io agentgateway v1.9 CEL &amp; guardrails, 3-subdomain Cloudflare Tunnel + WAF, and Rootless Podman pasta loopback with zero firewalld.</sub>
+
+**[Zero-Trust Serena MCP: 3-Layer Architecture & Declarative Keycloak 26.1 IaC](https://blog.farelghozali.dev/en/blog/zero-trust-serena-mcp-architecture-keycloak-iac/)** &nbsp;`2026-12-31`<br>
+<sub>Part 2 of Serena MCP: 3-layer Zero-Trust defense model, OAuth 2.1 RFC 9728 diagrams, replication checklist, and declarative Keycloak 26.1 + PostgreSQL IaC.</sub>
 
 **[Hybrid Email Day-2 Ops: CLI Audit, Hardening & Troubleshooting](https://blog.farelghozali.dev/en/blog/cli-audit-hardening-operations-hybrid-email/)** &nbsp;`2026-12-20`<br>
 <sub>Day-2 operations guide for hybrid email: Linux CLI DNS/TLS audits, alias taxonomy, threat modeling, DNSSEC, 15 troubleshooting scenarios, and exit strategy.</sub>
 
-**[Fixing Broken Serena MCP After Upgrading Fedora 44 to 45 (Python 3.14 → 3.15)](https://blog.farelghozali.dev/en/blog/fixing-broken-serena-mcp-after-fedora-python-upgrade/)** &nbsp;`2026-12-13`<br>
-<sub>Technical post-mortem on Serena MCP breaking after Fedora 44 to 45 upgrade: PEP 405 pyvenv.cfg mechanics, Python 3.14 vs 3.15 site-packages mismatch, and uv pinning.</sub>
-
-**[Automating Nouveau ↔ NVIDIA Driver Switching on Fedora with Bash & Dracut](https://blog.farelghozali.dev/en/blog/automating-nouveau-nvidia-driver-switching-fedora-bash-dracut/)** &nbsp;`2026-12-09`<br>
-<sub>Hardened Bash script for switching between Nouveau and NVIDIA drivers on Fedora: syncing GRUB grubby, modprobe masks, dracut initramfs, and systemd.</sub>
-
-**[Debugging RTX 4060 Suspend/Resume on Fedora Wayland](https://blog.farelghozali.dev/en/blog/debugging-nvidia-rtx-4060-suspend-resume-fedora-wayland/)** &nbsp;`2026-12-09`<br>
-<sub>Technical post-mortem of NVIDIA RTX 4060 suspend/resume on Fedora Wayland (v580–v620 &amp; Nouveau): systemd freeze deadlocks, Btrfs swapfiles, and clean s2idle.</sub>
+**[Zero-Cost Hybrid Email Architecture: Cloudflare, Resend & Gmail](https://blog.farelghozali.dev/en/blog/hybrid-email-architecture-cloudflare-resend-gmail/)** &nbsp;`2026-12-20`<br>
+<sub>Build a zero-cost custom domain email setup with Cloudflare Email Routing, Resend SMTP, and Gmail—achieving full DMARC alignment without via gmail.com tags.</sub>
 <!-- BLOG-POST-LIST:END -->
 
 [View all posts →](https://blog.farelghozali.dev)
