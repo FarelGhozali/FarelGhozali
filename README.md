@@ -39,20 +39,20 @@ Informatics student focused on **Linux infrastructure and self-hosted systems**.
 ### Recent Writing
 
 <!-- BLOG-POST-LIST:START -->
+**[blender-mcp-web Wrapper, Gemini Web Integration, Layer C & Day-2 Runbook](https://blog.farelghozali.dev/en/blog/blender-mcp-web-wrapper-gemini-integration-layer-c-day2-runbook/)** &nbsp;`2026-12-31`<br>
+<sub>Official track #4 of Blender MCP: blender-mcp-web wrapper, Gemini Web OAuth, deferred Layer C playbooks (Flatpak/bwrap/VM), Day-2 runbook, and 18 fixes.</sub>
+
+**[Blender Lab MCP Edge Gateway: Solo.io agentgateway, Guardrails & Cloudflare](https://blog.farelghozali.dev/en/blog/blender-lab-mcp-edge-gateway-agentgateway-guardrails-cloudflare/)** &nbsp;`2026-12-31`<br>
+<sub>Official track #3 of Blender MCP: Solo.io agentgateway v1.9, 2-layer mcpGuardrails, Cloudflare Tunnel hardening, Read-Only path, and edge verification.</sub>
+
+**[Zero-Trust Blender Lab MCP: 3-Layer Design, Tool Audit & Keycloak](https://blog.farelghozali.dev/en/blog/zero-trust-blender-lab-mcp-architecture-keycloak-iac/)** &nbsp;`2026-12-31`<br>
+<sub>Official track #2 of Blender MCP: 3-layer Zero-Trust design, 26-tool audit, OAuth 2.1 RFC 9728 diagrams, and Keycloak 26.1 IaC + live sync without MFA reset.</sub>
+
 **[3-Mode Bubblewrap Sandbox for Serena MCP, Gemini Web Integration & Day-2 Runbook](https://blog.farelghozali.dev/en/blog/serena-mcp-bwrap-sandbox-gemini-integration-day2-runbook/)** &nbsp;`2026-12-31`<br>
 <sub>Part 4 of Serena MCP: 3-mode Bubblewrap wrapper, mode switching, multi-account Gemini Web OAuth, Day-2 daily runbook, and 14 real-world troubleshooting fixes.</sub>
 
 **[MCP Edge Gateway: Solo.io agentgateway, Cloudflare WAF & Rootless Podman Loopback](https://blog.farelghozali.dev/en/blog/serena-mcp-edge-gateway-agentgateway-cloudflare-podman-loopback/)** &nbsp;`2026-12-31`<br>
 <sub>Part 3 of Serena MCP: Solo.io agentgateway v1.9 CEL &amp; guardrails, 3-subdomain Cloudflare Tunnel + WAF, and Rootless Podman pasta loopback with zero firewalld.</sub>
-
-**[Zero-Trust Serena MCP: 3-Layer Architecture & Declarative Keycloak 26.1 IaC](https://blog.farelghozali.dev/en/blog/zero-trust-serena-mcp-architecture-keycloak-iac/)** &nbsp;`2026-12-31`<br>
-<sub>Part 2 of Serena MCP: 3-layer Zero-Trust defense model, OAuth 2.1 RFC 9728 diagrams, replication checklist, and declarative Keycloak 26.1 + PostgreSQL IaC.</sub>
-
-**[Hybrid Email Day-2 Ops: CLI Audit, Hardening & Troubleshooting](https://blog.farelghozali.dev/en/blog/cli-audit-hardening-operations-hybrid-email/)** &nbsp;`2026-12-20`<br>
-<sub>Day-2 operations guide for hybrid email: Linux CLI DNS/TLS audits, alias taxonomy, threat modeling, DNSSEC, 15 troubleshooting scenarios, and exit strategy.</sub>
-
-**[Zero-Cost Hybrid Email Architecture: Cloudflare, Resend & Gmail](https://blog.farelghozali.dev/en/blog/hybrid-email-architecture-cloudflare-resend-gmail/)** &nbsp;`2026-12-20`<br>
-<sub>Build a zero-cost custom domain email setup with Cloudflare Email Routing, Resend SMTP, and Gmail—achieving full DMARC alignment without via gmail.com tags.</sub>
 <!-- BLOG-POST-LIST:END -->
 
 [View all posts →](https://blog.farelghozali.dev)
