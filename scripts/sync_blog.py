@@ -10,7 +10,7 @@ import re
 import sys
 import urllib.request
 import xml.etree.ElementTree as ET
-from datetime import datetime
+from datetime import datetime, timezone
 from pathlib import Path
 
 START_MARKER = "<!-- BLOG-POST-LIST:START -->"
@@ -33,20 +33,41 @@ def truncate(text: str, limit: int = 165) -> str:
     return f"{cut}…"
 
 
-def parse_date(raw: str | None) -> str:
+def parse_date(raw: str | None) -> tuple[str, float]:
     if not raw:
-        return ""
+        return "", float("-inf")
     raw = raw.strip()
+    if not raw:
+        return "", float("-inf")
+    dt: datetime | None = None
     try:
         dt = email.utils.parsedate_to_datetime(raw)
-        return dt.strftime("%Y-%m-%d")
     except Exception:
         pass
-    try:
-        dt = datetime.fromisoformat(raw.replace("Z", "+00:00"))
-        return dt.strftime("%Y-%m-%d")
-    except Exception:
-        return raw[:10]
+    if dt is None:
+        iso_raw = raw[:-1] + "+00:00" if raw.endswith(("Z", "z")) else raw
+        try:
+            dt = datetime.fromisoformat(iso_raw)
+        except Exception:
+            return raw[:10], float("-inf")
+    if dt.tzinfo is None:
+        dt = dt.replace(tzinfo=timezone.utc)
+    return dt.strftime("%Y-%m-%d"), dt.timestamp()
+
+
+def extract_atom_link(entry: ET.Element, ns: dict[str, str]) -> str:
+    tag = "atom:link" if "atom" in ns else "link"
+    fallback = ""
+    for link_el in entry.findall(tag, ns):
+        href = (link_el.attrib.get("href") or "").strip()
+        if not href:
+            continue
+        rel = (link_el.attrib.get("rel") or "").strip().lower()
+        if not rel or rel == "alternate":
+            return href
+        if not fallback:
+            fallback = href
+    return fallback
 
 
 def escape_md_title(title: str) -> str:
@@ -62,40 +83,40 @@ def fetch_posts(feed_url: str, max_posts: int) -> list[dict[str, str]]:
         data = resp.read()
 
     root = ET.fromstring(data)
-    posts: list[dict[str, str]] = []
+    collected: list[tuple[float, dict[str, str]]] = []
 
     # RSS 2.0
     items = root.findall(".//item")
     if items:
-        for item in items[:max_posts]:
+        for item in items:
             title = clean_text(item.findtext("title"))
             link = (item.findtext("link") or "").strip()
-            date = parse_date(item.findtext("pubDate"))
+            date, ts = parse_date(item.findtext("pubDate"))
             desc = truncate(clean_text(item.findtext("description")))
             if title and link:
-                posts.append(
-                    {"title": title, "link": link, "date": date, "desc": desc}
+                collected.append(
+                    (ts, {"title": title, "link": link, "date": date, "desc": desc})
                 )
-        return posts
-
-    # Atom fallback
-    ns = {"atom": "http://www.w3.org/2005/Atom"}
-    for entry in root.findall("atom:entry", ns)[:max_posts]:
-        title = clean_text(entry.findtext("atom:title", namespaces=ns))
-        link_el = entry.find("atom:link", ns)
-        link = (link_el.attrib.get("href", "") if link_el is not None else "").strip()
-        date = parse_date(
-            entry.findtext("atom:published", namespaces=ns)
-            or entry.findtext("atom:updated", namespaces=ns)
-        )
-        desc = truncate(
-            clean_text(entry.findtext("atom:summary", namespaces=ns))
-        )
-        if title and link:
-            posts.append(
-                {"title": title, "link": link, "date": date, "desc": desc}
+    else:
+        # Atom fallback
+        ns = {"atom": "http://www.w3.org/2005/Atom"}
+        for entry in root.findall("atom:entry", ns):
+            title = clean_text(entry.findtext("atom:title", namespaces=ns))
+            link = extract_atom_link(entry, ns)
+            date, ts = parse_date(
+                entry.findtext("atom:published", namespaces=ns)
+                or entry.findtext("atom:updated", namespaces=ns)
             )
-    return posts
+            desc = truncate(
+                clean_text(entry.findtext("atom:summary", namespaces=ns))
+            )
+            if title and link:
+                collected.append(
+                    (ts, {"title": title, "link": link, "date": date, "desc": desc})
+                )
+
+    collected.sort(key=lambda pair: pair[0], reverse=True)
+    return [post for _, post in collected[:max_posts]]
 
 
 def render_editorial(posts: list[dict[str, str]]) -> str:
