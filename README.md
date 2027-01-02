@@ -16,7 +16,7 @@
 
 Informatics student focused on **Linux infrastructure and self-hosted systems**. I prefer understanding how the OS, network, and hardware behave underneath.
 
-- **Homelab & Daily Environment:** Running a 24/7 **AlmaLinux** home server (`Podman`, `Docker Compose`, `systemd`, `Cockpit`), a **Proxmox** test node, and a **Fedora Linux** workstation.
+- **Homelab & Daily Environment:** Operating an **AlmaLinux** home server (`Podman`, `Docker Compose`, `systemd`, `Cockpit`), a **Proxmox** test node, and a **Fedora Linux** workstation.
 - **Networking & Access:** Managing private mesh access and public routing with `Tailscale`, `Cloudflare Tunnels`, and `SSH`, including DNS and CGNAT configurations.
 - **Tooling & Automation:** Building workflow automations (`Bash`, `n8n`) and lightweight web/CLI utilities to support daily operations.
 
